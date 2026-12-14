@@ -110,7 +110,7 @@ resource addAddUser 'Microsoft.DBforPostgreSQL/flexibleServers/administrators@20
     principalName: entraAdministratorName
   }
   // This is a workaround for a bug in the API that requires the parent to be fully resolved
-  dependsOn: [postgresServer, firewall_all, firewall_azure]
+  dependsOn: [firewall_all, firewall_azure]
 }
 
 // Workaround issue https://github.com/Azure/bicep-types-az/issues/1507

@@ -537,7 +537,6 @@ module ai 'core/ai/ai-foundry.bicep' = if (useAiProject) {
     projectName: 'aiproject-${resourceToken}'
     storageAccountName: storage.outputs.name
     principalId: principalId
-    principalType: principalType
   }
 }
 

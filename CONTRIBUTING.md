@@ -85,7 +85,7 @@ pre-commit install
 Compile the JavaScript:
 
 ```
-( cd ./app/frontend ; npm install ; npm run build )
+( cd ./src/frontend ; npm install ; npm run build )
 ```
 
 ## <a name="style"></a> Code Style
