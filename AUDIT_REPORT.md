@@ -34,6 +34,8 @@ The frontend build produced a bundle-size warning and generated ignored static a
 
 The targeted PostgreSQL search suite reported `7 passed, 4 failed`; all 4 failures were `ConnectionRefusedError` on `127.0.0.1:5432`.
 
+The pgvector PostgreSQL test container was started and reported ready inside the container. Host access to `127.0.0.1:5432` remained unavailable in the rootless/container host network, so the full integration suite could not be completed in this session. The container was removed after testing.
+
 ## Repository findings
 
 ### High priority
@@ -81,6 +83,31 @@ The targeted PostgreSQL search suite reported `7 passed, 4 failed`; all 4 failur
 ## Azure deployment finding
 
 The target `vscode-dev-b64da6-rg` PostgreSQL deployment failed with `ParameterOutOfRange`; Azure OpenAI and the Container Apps/Azure Monitor resources were already deployed successfully. No cloud mutation or deployment rerun was performed during this audit.
+
+## Previous alpha_llm Azure work
+
+Two Azure AI resources with matching names were found:
+
+- `alpha-llm`
+  - Resource group: `rg-nguyencuong.2509-1736`
+  - Location: East Asia
+  - Kind: `AIServices`
+  - Endpoint: `https://alpha-llm.cognitiveservices.azure.com/`
+  - Foundry project: `alpha-llm/alpha-llm`
+  - No model deployment is currently listed.
+
+- `alpha-llm-resource`
+  - Resource group: `sowhat19879`
+  - Location: East US
+  - Kind: `AIServices`
+  - Endpoint: `https://alpha-llm-resource.cognitiveservices.azure.com/`
+  - Foundry project: `alpha-llm-resource/alpha-llm`
+  - Deployments:
+    - `Phi-4`, model version 2, `GlobalStandard`, capacity 19
+    - `gpt-5.4`, version `2026-03-05`, `GlobalStandard`, capacity 100
+    - `text-embedding-3-large`, version 1, `GlobalStandard`, capacity 30
+
+No Azure Container App was found for the identified alpha resources. No keys or credentials were read or stored.
 
 ## Recommended next workspace task
 

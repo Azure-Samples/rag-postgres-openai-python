@@ -15,8 +15,6 @@ param projectDisplayName string = projectName
 param storageAccountName string
 
 param principalId string
-param principalType string
-
 param tags object = {}
 
 // Step 1: Create an AI Foundry resource

@@ -19,6 +19,6 @@ updates:
       default-days: 7
 
   - package-ecosystem: "npm"
-    directory: "/app/frontend"
+    directory: "/src/frontend"
     schedule:
       interval: "weekly"
