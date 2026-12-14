@@ -4,6 +4,14 @@
 
 Prevent avoidable loss of project files, terminal state, workspace context, Azure deployment context, and Copilot task continuity.
 
+## Completed Research
+
+- Reviewed the official template README and source implementation.
+- Confirmed the hybrid RRF, pgvector, full-text search, and function-calling architecture.
+- Confirmed the Azure resource topology and cost layers.
+- Recorded official documentation and deployment findings in `RESEARCH.md`.
+- Confirmed Microsoft Learn currently supports PostgreSQL 15, so the observed `ParameterOutOfRange` requires regional/capability investigation rather than assuming version 15 is retired.
+
 ## Next Exact Action
 
 1. Open the restored project folder directly in VS Code.
