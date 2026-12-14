@@ -10,13 +10,21 @@ The audit covered Git state, repository structure, Python and frontend configura
 
 - Branch: `main`
 - Remote: `origin` → `https://github.com/Azure-Samples/rag-postgres-openai-python.git`
-- Working tree: clean
-- Local commits ahead of upstream: 2
+- Current HEAD: `83d9c87601eb9bcfa82c24d96a431a178549df5e`
+- Current working tree: modified; `AUDIT_REPORT.md` has an uncommitted local edit.
+- Local commits ahead of upstream: 5
 - Local commits:
+  - `83d9c87` — Use safe access for AI deployment properties
+  - `52d1532` — Fix repository CI, dependencies, and Bicep warnings
+  - `dd441ff` — Add repository audit report
   - `48bb970` — Document RAG template research findings
   - `d67beaa` — Add session persistence and recovery runbook
 - The local clone is shallow, so older repository history is not fully available.
 - No push or fork-branch operation was performed.
+
+## Audit freshness
+
+The validation results and findings below are the original audit snapshot, recorded before commits `52d1532` and `83d9c87`. Those commits subsequently changed CI/dependency/Bicep configuration and AI deployment property access. Their current behavior has not been revalidated as part of the workspace reconciliation, so treat the results below as historical until the relevant checks are rerun.
 
 ## Validation results
 
@@ -33,8 +41,6 @@ The audit covered Git state, repository structure, Python and frontend configura
 The frontend build produced a bundle-size warning and generated ignored static assets under `src/backend/static/`.
 
 The targeted PostgreSQL search suite reported `7 passed, 4 failed`; all 4 failures were `ConnectionRefusedError` on `127.0.0.1:5432`.
-
-The pgvector PostgreSQL test container was started and reported ready inside the container. Host access to `127.0.0.1:5432` remained unavailable in the rootless/container host network, so the full integration suite could not be completed in this session. The container was removed after testing.
 
 ## Repository findings
 
