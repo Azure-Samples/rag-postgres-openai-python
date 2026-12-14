@@ -11,6 +11,8 @@ Prevent avoidable loss of project files, terminal state, workspace context, Azur
 - Confirmed the Azure resource topology and cost layers.
 - Recorded official documentation and deployment findings in `RESEARCH.md`.
 - Confirmed Microsoft Learn currently supports PostgreSQL 15, so the observed `ParameterOutOfRange` requires regional/capability investigation rather than assuming version 15 is retired.
+- Completed a repository-wide Git, CI, test, build, and dependency audit.
+- Added the concise findings in `AUDIT_REPORT.md`.
 
 ## Next Exact Action
 

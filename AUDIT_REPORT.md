@@ -1,0 +1,88 @@
+# Repository Audit Report
+
+Date: 2026-12-14
+
+## Scope
+
+The audit covered Git state, repository structure, Python and frontend configuration, Azure Bicep, CI workflows, tests, dependency advisories, and local environment compatibility.
+
+## Git relationship
+
+- Branch: `main`
+- Remote: `origin` → `https://github.com/Azure-Samples/rag-postgres-openai-python.git`
+- Working tree: clean
+- Local commits ahead of upstream: 2
+- Local commits:
+  - `48bb970` — Document RAG template research findings
+  - `d67beaa` — Add session persistence and recovery runbook
+- The local clone is shallow, so older repository history is not fully available.
+- No push or fork-branch operation was performed.
+
+## Validation results
+
+| Area | Result | Evidence |
+|---|---|---|
+| Python lint | PASS | `ruff check .` passed |
+| Python formatting | PASS | 58 files already formatted |
+| Frontend build | PASS | TypeScript and Vite build succeeded |
+| Bicep compilation | PASS | `infra/main.bicep` compiled successfully |
+| Unit tests | PARTIAL | PostgreSQL-dependent tests failed because localhost PostgreSQL is absent |
+| npm production audit | FAIL | 9 production advisories |
+| Static type check | LOCAL ENVIRONMENT ISSUE | `ty` could not resolve installed local dependencies in this shell |
+
+The frontend build produced a bundle-size warning and generated ignored static assets under `src/backend/static/`.
+
+The targeted PostgreSQL search suite reported `7 passed, 4 failed`; all 4 failures were `ConnectionRefusedError` on `127.0.0.1:5432`.
+
+## Repository findings
+
+### High priority
+
+1. `package.json` dependency advisories:
+   - DOMPurify
+   - React Router
+   - Picomatch
+   - PrismJS
+   - Rollup
+   - The audit reports 9 production advisories: 6 high and 3 moderate.
+
+2. `.github/dependabot.yaml` points npm updates to `/app/frontend`, but the actual directory is `/src/frontend`. This disables or misroutes automated npm update coverage.
+
+3. `CONTRIBUTING.md` also uses the outdated `/app/frontend` path in its build example. The correct repository path is `/src/frontend`.
+
+4. `.github/workflows/bicep-security-scan.yaml` uploads SARIF only to a hard-coded repository name for `azure-search-openai-demo`, not this repository. Security alerts may therefore not be uploaded for this project.
+
+### Medium priority
+
+5. Bicep compilation passes but reports nullable-resource access, unused parameter, and unnecessary `dependsOn` warnings. These should be resolved before tightening CI to fail on warnings.
+
+6. The test workflow provisions PostgreSQL only on CI runners and does not provide an equivalent simple local setup outside the dev container. Local tests currently require PostgreSQL plus pgvector.
+
+7. The Node engine in `src/frontend/package.json` remains `>=14`, while the CI workflow uses Node 18 and the repository uses Vite 6. Updating the stated minimum Node version should be part of a documented upgrade.
+
+8. The macOS CI setup uses PostgreSQL 18 and Linux uses PostgreSQL 16, while the deployment template provisions PostgreSQL 15. This is reasonable for cross-version coverage but is not a direct parity test for Azure deployment behavior.
+
+### Lower priority
+
+9. The frontend bundle has a `>500 kB` chunk warning. It is not a build failure, but code splitting or chunk configuration should be reviewed.
+
+10. `infra/core/host/container-registry.bicep` contains one infrastructure diagnostic TODO.
+
+## Upgrade order
+
+1. Restore the dev/test database locally or in a disposable container.
+2. Fix Dependabot and CONTRIBUTING frontend paths.
+3. Remediate npm advisories, using a staged upgrade rather than `npm audit fix --force`.
+4. Run frontend, Python, Playwright, and PostgreSQL tests after each dependency group upgrade.
+5. Upgrade React/Router and React Syntax Highlighter only together because the audit suggests breaking changes.
+6. Correct or retest Bicep nullable access warnings.
+7. Recreate a valid azd environment and resolve PostgreSQL deployment capability before rerunning `azd up`.
+
+## Azure deployment finding
+
+The target `vscode-dev-b64da6-rg` PostgreSQL deployment failed with `ParameterOutOfRange`; Azure OpenAI and the Container Apps/Azure Monitor resources were already deployed successfully. No cloud mutation or deployment rerun was performed during this audit.
+
+## Recommended next workspace task
+
+Create a dedicated PostgreSQL test container and add the exact frontend and dependency remediation as a separate reviewable Git branch.
+
